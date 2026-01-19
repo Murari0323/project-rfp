@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Fresh Juices</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    button.b {
+      background-color: #f3f4f6;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    button.b:hover {
+      background-color: #e5e7eb;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <section id="juices">
+    <div class="container mx-auto px-4 py-8">
+      <h1 class="text-4xl font-bold mb-2">Fresh Juices</h1>
+      <p class="text-lg text-gray-600 mb-6">Refresh yourself with our natural and healthy juice selections</p>
+
+      <!-- Restaurants Display -->
+      <div class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">Juice Centers</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" id="restaurantCards"></div>
+      </div>
+
+      <!-- Dropdown -->
+      <div class="mb-6">
+        <label for="restaurantSelect" class="block text-sm font-medium text-gray-700 mb-1">Choose a juice center:</label>
+        <select id="restaurantSelect" class="block w-60 p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+          <option value="">-- Select Juice Center --</option>
+        </select>
+      </div>
+
+      <!-- Juices Section -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="juiceCards"></div>
+
+      <!-- Cart Link -->
+      <div class="mt-6 text-right">
+        <a href="cart.html" class="text-blue-600 font-semibold hover:underline">Go to Cart →</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const restaurants = {
+      Restaurant1: {
+        name: "Nice Juice Center, Secundrabad",
+        image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.7
+      },
+      Restaurant2: {
+        name: "Arabian Juice and Salads, LB Nagar",
+        image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.5
+      },
+      Restaurant3: {
+        name: "Bombay Juice, Koti",
+        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.8
+      },
+      Restaurant4: {
+        name: "Nandu Juice Center, Himayatnagar",
+        image: "https://images.unsplash.com/photo-1580913428735-bd3c269d6a82?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.6
+      },
+      Restaurant5: {
+        name: "Yosta, Gachibowli",
+        image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.4
+      }
+    };
+
+    const restaurantData = {
+      Restaurant1: [
+        { name: "Orange Juice", image: "https://media.glamour.com/photos/612d343de274243a3defbc8f/master/w_2560%2Cc_limit/1225546255", price: 90, rating: 4.7, size: "250ml", type: "veg" },
+        { name: "Watermelon Juice", image: "https://www.cubesnjuliennes.com/wp-content/uploads/2021/04/Fresh-Watermelon-Juice-Recipe.jpg", price: 80, rating: 4.6, size: "250ml", type: "veg" },
+        { name: "Pineapple Juice", image: "https://tse4.mm.bing.net/th?id=OIP.hlFbCd13zOVmHA81UPVbSAHaGq&pid=Api&P=0&h=180", price: 95, rating: 4.8, size: "250ml", type: "veg" },
+        { name: "Mango Juice", image: "https://juicevn.com/images/news/mango_juice_1.jpg", price: 100, rating: 4.9, size: "250ml", type: "veg" },
+        { name: "Mixed Fruit Juice", image: "https://tse4.mm.bing.net/th?id=OIP.7xPWTgYFnw5U3dbDlvZN0gAAAA&pid=Api&P=0&h=180", price: 110, rating: 4.8, size: "250ml", type: "veg" },
+        { name: "Mosambi Juice", image: "https://tse3.mm.bing.net/th?id=OIP.c56NS4DG4A8BFKDZ25DkzQHaGO&pid=Api&P=0&h=180", price: 85, rating: 4.5, size: "250ml", type: "veg" }
+      ],
+      Restaurant2: [
+        { name: "Orange Juice", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 95, rating: 4.6, size: "250ml", type: "veg" },
+        { name: "Watermelon Juice", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 85, rating: 4.5, size: "250ml", type: "veg" },
+        { name: "Pineapple Juice", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 100, rating: 4.7, size: "250ml", type: "veg" },
+        { name: "Mango Juice", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 105, rating: 4.8, size: "250ml", type: "veg" },
+        { name: "Mixed Fruit Juice", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 115, rating: 4.7, size: "250ml", type: "veg" },
+        { name: "Mosambi Juice", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 90, rating: 4.4, size: "250ml", type: "veg" }
+      ],
+      Restaurant3: [
+        { name: "Orange Juice", image: "https://media.glamour.com/photos/612d343de274243a3defbc8f/master/w_2560%2Cc_limit/1225546255", price: 100, rating: 4.8, size: "250ml", type: "veg" },
+        { name: "Watermelon Juice", image: "https://www.cubesnjuliennes.com/wp-content/uploads/2021/04/Fresh-Watermelon-Juice-Recipe.jpg", price: 90, rating: 4.7, size: "250ml", type: "veg" },
+        { name: "Pineapple Juice", image: "https://tse4.mm.bing.net/th?id=OIP.hlFbCd13zOVmHA81UPVbSAHaGq&pid=Api&P=0&h=180", price: 105, rating: 4.9, size: "250ml", type: "veg" },
+        { name: "Mango Juice", image: "https://juicevn.com/images/news/mango_juice_1.jpg", price: 110, rating: 5.0, size: "250ml", type: "veg" },
+        { name: "Mixed Fruit Juice", image: "https://tse4.mm.bing.net/th?id=OIP.7xPWTgYFnw5U3dbDlvZN0gAAAA&pid=Api&P=0&h=180", price: 120, rating: 4.9, size: "250ml", type: "veg" },
+        { name: "Mosambi Juice", image: "https://tse3.mm.bing.net/th?id=OIP.c56NS4DG4A8BFKDZ25DkzQHaGO&pid=Api&P=0&h=180", price: 95, rating: 4.6, size: "250ml", type: "veg" }
+      ],
+      Restaurant4: [
+        { name: "Orange Juice", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 85, rating: 4.5, size: "250ml", type: "veg" },
+        { name: "Watermelon Juice", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 75, rating: 4.4, size: "250ml", type: "veg" },
+        { name: "Pineapple Juice", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 90, rating: 4.6, size: "250ml", type: "veg" },
+        { name: "Mango Juice", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 95, rating: 4.7, size: "250ml", type: "veg" },
+        { name: "Mixed Fruit Juice", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 105, rating: 4.6, size: "250ml", type: "veg" },
+        { name: "Mosambi Juice", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 80, rating: 4.3, size: "250ml", type: "veg" }
+      ],
+      Restaurant5: [
+        { name: "Orange Juice", image: "https://media.glamour.com/photos/612d343de274243a3defbc8f/master/w_2560%2Cc_limit/1225546255", price: 110, rating: 4.9, size: "250ml", type: "veg" },
+        { name: "Watermelon Juice", image: "https://www.cubesnjuliennes.com/wp-content/uploads/2021/04/Fresh-Watermelon-Juice-Recipe.jpg", price: 100, rating: 4.8, size: "250ml", type: "veg" },
+        { name: "Pineapple Juice", image: "https://tse4.mm.bing.net/th?id=OIP.hlFbCd13zOVmHA81UPVbSAHaGq&pid=Api&P=0&h=180", price: 115, rating: 5.0, size: "250ml", type: "veg" },
+        { name: "Mango Juice", image: "https://juicevn.com/images/news/mango_juice_1.jpg", price: 120, rating: 5.0, size: "250ml", type: "veg" },
+        { name: "Mixed Fruit Juice", image: "https://tse4.mm.bing.net/th?id=OIP.7xPWTgYFnw5U3dbDlvZN0gAAAA&pid=Api&P=0&h=180", price: 130, rating: 4.9, size: "250ml", type: "veg" },
+        { name: "Mosambi Juice", image: "https://tse3.mm.bing.net/th?id=OIP.c56NS4DG4A8BFKDZ25DkzQHaGO&pid=Api&P=0&h=180", price: 105, rating: 4.7, size: "250ml", type: "veg" }
+      ]
+    };
+
+    function renderRestaurants() {
+      const restaurantContainer = document.getElementById("restaurantCards");
+      const dropdown = document.getElementById("restaurantSelect");
+      
+      // Clear existing options except the first one
+      while (dropdown.options.length > 1) {
+        dropdown.remove(1);
+      }
+      
+      // Clear restaurant cards
+      restaurantContainer.innerHTML = '';
+
+      for (let key in restaurants) {
+        // Add to dropdown
+        const option = document.createElement("option");
+        option.value = key;
+        option.text = restaurants[key].name;
+        dropdown.appendChild(option);
+
+        // Add card
+        const restaurant = restaurants[key];
+        const div = document.createElement("div");
+        div.className = "bg-white rounded-lg shadow-md cursor-pointer overflow-hidden hover:shadow-xl transition";
+        div.onclick = () => {
+          dropdown.value = key;
+          displayJuices(key);
+        };
+        div.innerHTML = `
+          <img src="${restaurant.image}" alt="${restaurant.name}" class="w-full h-40 object-cover" />
+          <div class="p-4">
+            <h3 class="text-lg font-semibold">${restaurant.name}</h3>
+            <p class="text-yellow-500">⭐ ${restaurant.rating}</p>
+          </div>
+        `;
+        restaurantContainer.appendChild(div);
+      }
+    }
+
+    function displayJuices(restaurantKey) {
+      const juiceCards = document.getElementById("juiceCards");
+      juiceCards.innerHTML = "";
+
+      const juices = restaurantData[restaurantKey] || [];
+      juices.forEach(juice => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-lg shadow-md overflow-hidden";
+
+        card.innerHTML = `
+          <img alt="${juice.name}" class="w-full h-48 object-cover" src="${juice.image}" />
+          <div class="p-4">
+            <div class="flex justify-between items-start">
+              <h3 class="text-lg font-semibold">${juice.name}</h3>
+              <span class="px-2 py-1 text-xs rounded-full ${juice.type === 'veg' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                ${juice.type.toUpperCase()}
+              </span>
+            </div>
+            <p>Price: ₹${juice.price}</p>
+            <p>Size: ${juice.size}</p>
+            <p>Rating: ${juice.rating}</p>
+            <div class="flex justify-end mt-2">
+              <button class="b" onclick="addToCart('${juice.name}', ${juice.price})">Add to Cart</button>
+            </div>
+          </div>
+        `;
+        juiceCards.appendChild(card);
+      });
+    }
+
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} has been added to your cart!`);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      renderRestaurants();
+      document.getElementById("restaurantSelect").addEventListener("change", function () {
+        displayJuices(this.value);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Desserts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    button.b {
+      background-color: #f3f4f6;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    button.b:hover {
+      background-color: #e5e7eb;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <section id="Desserts">
+    <div class="container mx-auto px-4 py-8">
+      <h1 class="text-4xl font-bold mb-2">Desserts</h1>
+      <p class="text-lg text-gray-600 mb-6">Sweet treats to complete your meal</p>
+
+      <!-- Restaurants Display -->
+      <div class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">Restaurants</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" id="restaurantCards"></div>
+      </div>
+
+      <!-- Dropdown -->
+      <div class="mb-6">
+        <label for="restaurantSelect" class="block text-sm font-medium text-gray-700 mb-1">Choose a restaurant:</label>
+        <select id="restaurantSelect" class="block w-60 p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+          <option value="">-- Select Restaurant --</option>
+        </select>
+      </div>
+
+      <!-- Desserts Section -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="dessertCards"></div>
+
+      <!-- Cart Link -->
+      <div class="mt-6 text-right">
+        <a href="cart.html" class="text-blue-600 font-semibold hover:underline">Go to Cart →</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const restaurants = {
+      Restaurant1: {
+        name: "Concu, Banjara Hills",
+        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.7
+      },
+      Restaurant2: {
+        name: "Yummy Bee, Jubilee Hills",
+        image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.5
+      },
+      Restaurant3: {
+        name: "Cafe Niloufer, Himayatnagar",
+        image: "https://images.unsplash.com/photo-1580913428735-bd3c269d6a82?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.8
+      },
+      Restaurant4: {
+        name: "Concu, Begumpet",
+        image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.6
+      },
+      Restaurant5: {
+        name: "Cafe Ice Magic, Gachibowli",
+        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.4
+      }
+    };
+
+    const restaurantData = {
+      Restaurant1: [
+        { name: "Gulab Jamun", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 100, rating: 4.9, type: "veg" },
+        { name: "Rasmalai", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 120, rating: 4.8, type: "veg" },
+        { name: "Jalebi", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 90, rating: 4.7, type: "veg" },
+        { name: "Kaju Katli", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 150, rating: 4.9, type: "veg" },
+        { name: "Chocolate Brownie", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 130, rating: 4.8, type: "veg" },
+        { name: "Cupcakes", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 110, rating: 4.9, type: "veg" }
+      ],
+      Restaurant2: [
+        { name: "Gulab Jamun", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 105, rating: 4.8, type: "veg" },
+        { name: "Rasmalai", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 125, rating: 4.7, type: "veg" },
+        { name: "Jalebi", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 95, rating: 4.6, type: "veg" },
+        { name: "Kaju Katli", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 155, rating: 4.8, type: "veg" },
+        { name: "Chocolate Brownie", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 135, rating: 4.7, type: "veg" },
+        { name: "Cupcakes", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 115, rating: 4.8, type: "veg" }
+      ],
+      Restaurant3: [
+        { name: "Gulab Jamun", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 110, rating: 4.9, type: "veg" },
+        { name: "Rasmalai", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 130, rating: 4.8, type: "veg" },
+        { name: "Jalebi", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 100, rating: 4.7, type: "veg" },
+        { name: "Kaju Katli", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 160, rating: 4.9, type: "veg" },
+        { name: "Chocolate Brownie", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 140, rating: 4.8, type: "veg" },
+        { name: "Cupcakes", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 120, rating: 4.9, type: "veg" }
+      ],
+      Restaurant4: [
+        { name: "Gulab Jamun", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 115, rating: 4.8, type: "veg" },
+        { name: "Rasmalai", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 135, rating: 4.7, type: "veg" },
+        { name: "Jalebi", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 105, rating: 4.6, type: "veg" },
+        { name: "Kaju Katli", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 165, rating: 4.8, type: "veg" },
+        { name: "Chocolate Brownie", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 145, rating: 4.7, type: "veg" },
+        { name: "Cupcakes", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 125, rating: 4.8, type: "veg" }
+      ],
+      Restaurant5: [
+        { name: "Gulab Jamun", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 120, rating: 4.7, type: "veg" },
+        { name: "Rasmalai", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 140, rating: 4.6, type: "veg" },
+        { name: "Jalebi", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 110, rating: 4.5, type: "veg" },
+        { name: "Kaju Katli", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 170, rating: 4.7, type: "veg" },
+        { name: "Chocolate Brownie", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 150, rating: 4.6, type: "veg" },
+        { name: "Cupcakes", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 130, rating: 4.7, type: "veg" }
+      ]
+    };
+
+    function renderRestaurants() {
+      const restaurantContainer = document.getElementById("restaurantCards");
+      const dropdown = document.getElementById("restaurantSelect");
+      
+      // Clear existing options except the first one
+      while (dropdown.options.length > 1) {
+        dropdown.remove(1);
+      }
+      
+      // Clear restaurant cards
+      restaurantContainer.innerHTML = '';
+
+      for (let key in restaurants) {
+        // Add to dropdown
+        const option = document.createElement("option");
+        option.value = key;
+        option.text = restaurants[key].name;
+        dropdown.appendChild(option);
+
+        // Add card
+        const restaurant = restaurants[key];
+        const div = document.createElement("div");
+        div.className = "bg-white rounded-lg shadow-md cursor-pointer overflow-hidden hover:shadow-xl transition";
+        div.onclick = () => {
+          dropdown.value = key;
+          displayDesserts(key);
+        };
+        div.innerHTML = `
+          <img src="${restaurant.image}" alt="${restaurant.name}" class="w-full h-40 object-cover" />
+          <div class="p-4">
+            <h3 class="text-lg font-semibold">${restaurant.name}</h3>
+            <p class="text-yellow-500">⭐ ${restaurant.rating}</p>
+          </div>
+        `;
+        restaurantContainer.appendChild(div);
+      }
+    }
+
+    function displayDesserts(restaurantKey) {
+      const dessertCards = document.getElementById("dessertCards");
+      dessertCards.innerHTML = "";
+
+      const desserts = restaurantData[restaurantKey] || [];
+      desserts.forEach(dessert => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-lg shadow-md overflow-hidden";
+
+        card.innerHTML = `
+          <img alt="${dessert.name}" class="w-full h-48 object-cover" src="${dessert.image}" />
+          <div class="p-4">
+            <div class="flex justify-between items-start">
+              <h3 class="text-lg font-semibold">${dessert.name}</h3>
+              <span class="px-2 py-1 text-xs rounded-full ${dessert.type === 'veg' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                ${dessert.type.toUpperCase()}
+              </span>
+            </div>
+            <p>Price: ₹${dessert.price}</p>
+            <p>Rating: ${dessert.rating}</p>
+            <div class="flex justify-end mt-2">
+              <button class="b" onclick="addToCart('${dessert.name}', ${dessert.price})">Add to Cart</button>
+            </div>
+          </div>
+        `;
+        dessertCards.appendChild(card);
+      });
+    }
+
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} has been added to your cart!`);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      renderRestaurants();
+      document.getElementById("restaurantSelect").addEventListener("change", function () {
+        displayDesserts(this.value);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Noodles</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    button.b {
+      background-color: #f3f4f6;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    button.b:hover {
+      background-color: #e5e7eb;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <section id="Noodles">
+    <div class="container mx-auto px-4 py-8">
+      <h1 class="text-4xl font-bold mb-2">Noodles</h1>
+      <p class="text-lg text-gray-600 mb-6">Delicious noodle dishes from various cuisines</p>
+
+      <!-- Restaurants Display -->
+      <div class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">Restaurants</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" id="restaurantCards"></div>
+      </div>
+
+      <!-- Dropdown -->
+      <div class="mb-6">
+        <label for="restaurantSelect" class="block text-sm font-medium text-gray-700 mb-1">Choose a restaurant:</label>
+        <select id="restaurantSelect" class="block w-60 p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+          <option value="">-- Select Restaurant --</option>
+        </select>
+      </div>
+
+      <!-- Noodles Section -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="noodleCards"></div>
+
+      <!-- Cart Link -->
+      <div class="mt-6 text-right">
+        <a href="cart.html" class="text-blue-600 font-semibold hover:underline">Go to Cart →</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const restaurants = {
+      Restaurant1: {
+        name: "Republic of Noodles, Madhapur",
+        image: "https://i.imgur.com/rqv7r4N.jpg",
+        rating: 4.5
+      },
+      Restaurant2: {
+        name: "This The Place, Hitech City",
+        image: "https://i.imgur.com/8EVpcC3.jpg",
+        rating: 4.6
+      },
+      Restaurant3: {
+        name: "Noodle Bar, Madhapur",
+        image: "https://i.imgur.com/nX13e3W.jpg",
+        rating: 4.4
+      },
+      Restaurant4: {
+        name: "HAIKU, The Asian Kitchen, Banjara Hills",
+        image: "https://i.imgur.com/8vHUuYX.jpg",
+        rating: 4.7
+      },
+      Restaurant5: {
+        name: "Big Noodle Chinese Restaurant, Banjara Hills",
+        image: "https://i.imgur.com/OE1mZsZ.jpg",
+        rating: 4.3
+      }
+    };
+
+    const restaurantData = {
+      Restaurant1: [
+        { name: "Veg Hakka Noodles", image: "https://pupswithchopsticks.com/wp-content/uploads/hakka-noodles-3.webp", price: 150, rating: 4.6, type: "veg" },
+        { name: "Chicken Chow Mein", image: "https://i.imgur.com/47JQuUJ.jpg", price: 210, rating: 4.7, type: "non-veg" },
+        { name: "Schezwan Noodles", image: "https://i.imgur.com/VQ3ALvT.jpg", price: 170, rating: 4.8, type: "veg" },
+        { name: "Egg Noodles", image: "https://i.imgur.com/wBe3huQ.jpg", price: 180, rating: 4.5, type: "non-veg" },
+        { name: "Thai Green Curry Noodles", image: "https://i.imgur.com/EaO8t3C.jpg", price: 230, rating: 4.9, type: "veg" },
+        { name: "Prawn Noodles", image: "https://i.imgur.com/kNnDO3Z.jpg", price: 250, rating: 4.7, type: "non-veg" }
+      ],
+      Restaurant2: [
+        { name: "Veg Hakka Noodles", image: "https://i.imgur.com/EQFa3hN.jpg", price: 160, rating: 4.4, type: "veg" },
+        { name: "Chicken Chow Mein", image: "https://i.imgur.com/nKXhUXL.jpg", price: 215, rating: 4.6, type: "non-veg" },
+        { name: "Schezwan Noodles", image: "https://i.imgur.com/9HqBQzQ.jpg", price: 175, rating: 4.5, type: "veg" },
+        { name: "Egg Noodles", image: "https://i.imgur.com/pOePHjo.jpg", price: 185, rating: 4.4, type: "non-veg" },
+        { name: "Thai Green Curry Noodles", image: "https://i.imgur.com/VpXgjOg.jpg", price: 240, rating: 4.8, type: "veg" },
+        { name: "Prawn Noodles", image: "https://i.imgur.com/yGvX1ND.jpg", price: 260, rating: 4.6, type: "non-veg" }
+      ],
+      Restaurant3: [
+        { name: "Veg Hakka Noodles", image: "https://i.imgur.com/IXR9HuS.jpg", price: 155, rating: 4.5, type: "veg" },
+        { name: "Chicken Chow Mein", image: "https://i.imgur.com/v3hLzvc.jpg", price: 205, rating: 4.7, type: "non-veg" },
+        { name: "Schezwan Noodles", image: "https://i.imgur.com/XvR7Hsk.jpg", price: 168, rating: 4.6, type: "veg" },
+        { name: "Egg Noodles", image: "https://i.imgur.com/3Kqz97N.jpg", price: 182, rating: 4.3, type: "non-veg" },
+        { name: "Thai Green Curry Noodles", image: "https://i.imgur.com/sbJSBh8.jpg", price: 225, rating: 4.7, type: "veg" },
+        { name: "Prawn Noodles", image: "https://i.imgur.com/XsYhDRn.jpg", price: 245, rating: 4.8, type: "non-veg" }
+      ],
+      Restaurant4: [
+        { name: "Veg Hakka Noodles", image: "https://i.imgur.com/CoyfYbU.jpg", price: 165, rating: 4.2, type: "veg" },
+        { name: "Chicken Chow Mein", image: "https://i.imgur.com/Amdwz5y.jpg", price: 225, rating: 4.5, type: "non-veg" },
+        { name: "Schezwan Noodles", image: "https://i.imgur.com/RJh3Dml.jpg", price: 178, rating: 4.3, type: "veg" },
+        { name: "Egg Noodles", image: "https://i.imgur.com/vR3so9z.jpg", price: 190, rating: 4.2, type: "non-veg" },
+        { name: "Thai Green Curry Noodles", image: "https://i.imgur.com/7nYFws4.jpg", price: 235, rating: 4.9, type: "veg" },
+        { name: "Prawn Noodles", image: "https://i.imgur.com/qEicfFj.jpg", price: 265, rating: 4.7, type: "non-veg" }
+      ],
+      Restaurant5: [
+        { name: "Veg Hakka Noodles", image: "https://i.imgur.com/tmVdp9D.jpg", price: 158, rating: 4.3, type: "veg" },
+        { name: "Chicken Chow Mein", image: "https://i.imgur.com/XRkDsqE.jpg", price: 218, rating: 4.4, type: "non-veg" },
+        { name: "Schezwan Noodles", image: "https://i.imgur.com/YiWs6tH.jpg", price: 172, rating: 4.5, type: "veg" },
+        { name: "Egg Noodles", image: "https://i.imgur.com/RLZfZFG.jpg", price: 187, rating: 4.3, type: "non-veg" },
+        { name: "Thai Green Curry Noodles", image: "https://i.imgur.com/qrr3vXE.jpg", price: 238, rating: 4.8, type: "veg" },
+        { name: "Prawn Noodles", image: "https://i.imgur.com/pOJUlIf.jpg", price: 255, rating: 4.5, type: "non-veg" }
+      ]
+    };
+
+    function renderRestaurants() {
+      const restaurantContainer = document.getElementById("restaurantCards");
+      const dropdown = document.getElementById("restaurantSelect");
+      for (let key in restaurants) {
+        // Add to dropdown
+        const option = document.createElement("option");
+        option.value = key;
+        option.text = restaurants[key].name;
+        dropdown.appendChild(option);
+
+        // Add card
+        const restaurant = restaurants[key];
+        const div = document.createElement("div");
+        div.className = "bg-white rounded-lg shadow-md cursor-pointer overflow-hidden hover:shadow-xl transition";
+        div.onclick = () => {
+          dropdown.value = key;
+          displayNoodles(key);
+        };
+        div.innerHTML = `
+          <img src="${restaurant.image}" alt="${restaurant.name}" class="w-full h-40 object-cover" />
+          <div class="p-4">
+            <h3 class="text-lg font-semibold">${restaurant.name}</h3>
+            <p class="text-yellow-500">⭐ ${restaurant.rating}</p>
+          </div>
+        `;
+        restaurantContainer.appendChild(div);
+      }
+    }
+
+    function displayNoodles(restaurantKey) {
+      const noodleCards = document.getElementById("noodleCards");
+      noodleCards.innerHTML = "";
+
+      const noodles = restaurantData[restaurantKey] || [];
+      noodles.forEach(noodle => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-lg shadow-md overflow-hidden";
+
+        card.innerHTML = `
+          <img alt="${noodle.name}" class="w-full h-48 object-cover" src="${noodle.image}" />
+          <div class="p-4">
+            <div class="flex justify-between items-start">
+              <h3 class="text-lg font-semibold">${noodle.name}</h3>
+              <span class="px-2 py-1 text-xs rounded-full ${noodle.type === 'veg' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                ${noodle.type.toUpperCase()}
+              </span>
+            </div>
+            <p>Price: ₹${noodle.price}</p>
+            <p>Rating: ${noodle.rating}</p>
+            <div class="flex justify-end mt-2">
+              <button class="b" onclick="addToCart('${noodle.name}', ${noodle.price})">Add to Cart</button>
+            </div>
+          </div>
+        `;
+        noodleCards.appendChild(card);
+      });
+    }
+
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} has been added to your cart!`);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      renderRestaurants();
+      document.getElementById("restaurantSelect").addEventListener("change", function () {
+        displayNoodles(this.value);
+      });
+    });
+  </script>
+</body>
+</html>

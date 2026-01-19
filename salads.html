@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Fresh Salads</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    button.b {
+      background-color: #f3f4f6;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    button.b:hover {
+      background-color: #e5e7eb;
+    }
+
+    .veg-tag {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .nonveg-tag {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <section id="Salads">
+    <div class="container mx-auto px-4 py-8">
+      <h1 class="text-4xl font-bold mb-2">Fresh Salads</h1>
+      <p class="text-lg text-gray-600 mb-6">Healthy and refreshing salads made with fresh ingredients</p>
+
+      <!-- Restaurants Display -->
+      <div class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">Restaurants</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" id="restaurantCards"></div>
+      </div>
+
+      <!-- Dropdown -->
+      <div class="mb-6">
+        <label for="restaurantSelect" class="block text-sm font-medium text-gray-700 mb-1">Choose a restaurant:</label>
+        <select id="restaurantSelect" class="block w-60 p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+          <option value="">-- Select Restaurant --</option>
+        </select>
+      </div>
+
+      <!-- Salads Section -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="saladCards"></div>
+
+      <!-- Cart Link -->
+      <div class="mt-6 text-right">
+        <a href="cart.html" class="text-blue-600 font-semibold hover:underline">
+          Go to Cart →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const restaurants = {
+      Restaurant1: {
+        name: "Soups n Salads, Banjara Hills",
+        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.7
+      },
+      Restaurant2: {
+        name: "Ur life Cafe, Filmnagar",
+        image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.5
+      },
+      Restaurant3: {
+        name: "Sage from cafe, Jubilee Hills",
+        image: "https://images.unsplash.com/photo-1580913428735-bd3c269d6a82?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.8
+      },
+      Restaurant4: {
+        name: "Salado Cafe, Banjara Hills",
+        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.6
+      },
+      Restaurant5: {
+        name: "Signature Grills, Gachibowli",
+        image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+        rating: 4.4
+      }
+    };
+
+    const restaurantData = {
+      Restaurant1: [
+        { name: "Greek Salad", image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80", price: 180, rating: 4.8, type: "veg", calories: "320 cal" },
+        { name: "Caesar Salad", image: "https://images.unsplash.com/photo-1546793665-c74683f339c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80", price: 200, rating: 4.7, type: "non-veg", calories: "380 cal" },
+        { name: "Fruit Salad", image: "https://healthyfitnessmeals.com/wp-content/uploads/2022/05/Fruit-salad-recipe-3.jpg", price: 150, rating: 4.9, type: "veg", calories: "250 cal" },
+        { name: "Chicken Salad", image: "https://images.unsplash.com/photo-1546069901-d5bfd2cbfb1f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80", price: 220, rating: 4.6, type: "non-veg", calories: "350 cal" },
+        { name: "Quinoa Salad", image: "https://www.inspiredtaste.net/wp-content/uploads/2019/01/Easy-Quinoa-Salad-Recipe-1-1200.jpg", price: 190, rating: 4.8, type: "veg", calories: "280 cal" },
+        { name: "Waldorf Salad", image: "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2022/11/Waldorf-Salad-main.jpg", price: 170, rating: 4.5, type: "veg", calories: "290 cal" }
+      ],
+      Restaurant2: [
+        { name: "Greek Salad", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 190, rating: 4.7, type: "veg", calories: "330 cal" },
+        { name: "Caesar Salad", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 210, rating: 4.6, type: "non-veg", calories: "390 cal" },
+        { name: "Fruit Salad", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 160, rating: 4.8, type: "veg", calories: "260 cal" },
+        { name: "Chicken Salad", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 230, rating: 4.5, type: "non-veg", calories: "360 cal" },
+        { name: "Quinoa Salad", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 200, rating: 4.7, type: "veg", calories: "290 cal" },
+        { name: "Waldorf Salad", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 180, rating: 4.4, type: "veg", calories: "300 cal" }
+      ],
+      Restaurant3: [
+        { name: "Greek Salad", image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80", price: 200, rating: 4.9, type: "veg", calories: "340 cal" },
+        { name: "Caesar Salad", image: "https://images.unsplash.com/photo-1546793665-c74683f339c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80", price: 220, rating: 4.8, type: "non-veg", calories: "400 cal" },
+        { name: "Fruit Salad", image: "https://healthyfitnessmeals.com/wp-content/uploads/2022/05/Fruit-salad-recipe-3.jpg", price: 170, rating: 5.0, type: "veg", calories: "270 cal" },
+        { name: "Chicken Salad", image: "https://images.unsplash.com/photo-1546069901-d5bfd2cbfb1f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80", price: 240, rating: 4.7, type: "non-veg", calories: "370 cal" },
+        { name: "Quinoa Salad", image: "https://www.inspiredtaste.net/wp-content/uploads/2019/01/Easy-Quinoa-Salad-Recipe-1-1200.jpg", price: 210, rating: 4.9, type: "veg", calories: "300 cal" },
+        { name: "Waldorf Salad", image: "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2022/11/Waldorf-Salad-main.jpg", price: 190, rating: 4.6, type: "veg", calories: "310 cal" }
+      ],
+      Restaurant4: [
+        { name: "Greek Salad", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 170, rating: 4.6, type: "veg", calories: "310 cal" },
+        { name: "Caesar Salad", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 190, rating: 4.5, type: "non-veg", calories: "370 cal" },
+        { name: "Fruit Salad", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 140, rating: 4.7, type: "veg", calories: "240 cal" },
+        { name: "Chicken Salad", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 210, rating: 4.4, type: "non-veg", calories: "340 cal" },
+        { name: "Quinoa Salad", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 180, rating: 4.6, type: "veg", calories: "270 cal" },
+        { name: "Waldorf Salad", image: "https://images.unsplash.com/photo-1606479845547-1d0f7a0e5b4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", price: 160, rating: 4.3, type: "veg", calories: "280 cal" }
+      ],
+      Restaurant5: [
+        { name: "Greek Salad", image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80", price: 210, rating: 4.8, type: "veg", calories: "350 cal" },
+        { name: "Caesar Salad", image: "https://images.unsplash.com/photo-1546793665-c74683f339c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80", price: 230, rating: 4.7, type: "non-veg", calories: "410 cal" },
+        { name: "Fruit Salad", image: "https://healthyfitnessmeals.com/wp-content/uploads/2022/05/Fruit-salad-recipe-3.jpg", price: 180, rating: 4.9, type: "veg", calories: "280 cal" },
+        { name: "Chicken Salad", image: "https://images.unsplash.com/photo-1546069901-d5bfd2cbfb1f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80", price: 250, rating: 4.6, type: "non-veg", calories: "380 cal" },
+        { name: "Quinoa Salad", image: "https://www.inspiredtaste.net/wp-content/uploads/2019/01/Easy-Quinoa-Salad-Recipe-1-1200.jpg", price: 220, rating: 4.8, type: "veg", calories: "310 cal" },
+        { name: "Waldorf Salad", image: "https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2022/11/Waldorf-Salad-main.jpg", price: 200, rating: 4.5, type: "veg", calories: "320 cal" }
+      ]
+    };
+
+    function renderRestaurants() {
+      const restaurantContainer = document.getElementById("restaurantCards");
+      const dropdown = document.getElementById("restaurantSelect");
+      
+      // Clear existing options except the first one
+      while (dropdown.options.length > 1) {
+        dropdown.remove(1);
+      }
+      
+      // Clear restaurant cards
+      restaurantContainer.innerHTML = '';
+
+      for (let key in restaurants) {
+        // Add to dropdown
+        const option = document.createElement("option");
+        option.value = key;
+        option.text = restaurants[key].name;
+        dropdown.appendChild(option);
+
+        // Add card
+        const restaurant = restaurants[key];
+        const div = document.createElement("div");
+        div.className = "bg-white rounded-lg shadow-md cursor-pointer overflow-hidden hover:shadow-xl transition";
+        div.onclick = () => {
+          dropdown.value = key;
+          displaySalads(key);
+        };
+        div.innerHTML = `
+          <img src="${restaurant.image}" alt="${restaurant.name}" class="w-full h-40 object-cover" />
+          <div class="p-4">
+            <h3 class="text-lg font-semibold">${restaurant.name}</h3>
+            <p class="text-yellow-500">⭐ ${restaurant.rating}</p>
+          </div>
+        `;
+        restaurantContainer.appendChild(div);
+      }
+    }
+
+    function displaySalads(restaurantKey) {
+      const saladCards = document.getElementById("saladCards");
+      saladCards.innerHTML = "";
+
+      const salads = restaurantData[restaurantKey] || [];
+      salads.forEach(salad => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow";
+
+        card.innerHTML = `
+          <div class="relative">
+            <img alt="${salad.name}" class="w-full h-48 object-cover" src="${salad.image}" />
+            <span class="absolute top-2 right-2 px-2 py-1 text-xs rounded-full ${salad.type === 'veg' ? 'veg-tag' : 'nonveg-tag'}">
+              ${salad.type === 'veg' ? 'VEG' : 'NON-VEG'}
+            </span>
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold mb-1">${salad.name}</h3>
+            <p class="text-sm text-gray-500 mb-2">${salad.calories}</p>
+            <div class="flex justify-between items-center">
+              <p class="font-medium">₹${salad.price}</p>
+              <div class="flex items-center">
+                <span class="text-yellow-500 mr-1">★</span>
+                <span>${salad.rating}</span>
+              </div>
+            </div>
+            <div class="flex justify-end mt-4">
+              <button class="b" onclick="addToCart('${salad.name}', ${salad.price})">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        `;
+        saladCards.appendChild(card);
+      });
+    }
+
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} has been added to your cart!`);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      renderRestaurants();
+      document.getElementById("restaurantSelect").addEventListener("change", function () {
+        displaySalads(this.value);
+      });
+    });
+  </script>
+</body>
+</html>

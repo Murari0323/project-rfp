@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Main Course</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    button.b {
+      background-color: #f3f4f6;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    button.b:hover {
+      background-color: #e5e7eb;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <section id="MainCourse">
+    <div class="container mx-auto px-4 py-8">
+      <h1 class="text-4xl font-bold mb-2">Main Course</h1>
+      <p class="text-lg text-gray-600 mb-6">Hearty and flavorful dishes to satisfy your hunger</p>
+
+      <!-- Restaurants Display -->
+      <div class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">Restaurants</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6" id="restaurantCards"></div>
+      </div>
+
+      <!-- Dropdown -->
+      <div class="mb-6">
+        <label for="restaurantSelect" class="block text-sm font-medium text-gray-700 mb-1">Choose a restaurant:</label>
+        <select id="restaurantSelect" class="block w-60 p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+          <option value="">-- Select Restaurant --</option>
+        </select>
+      </div>
+
+      <!-- Main Course Section -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="mainCourseCards"></div>
+
+      <!-- Cart Link -->
+      <div class="mt-6 text-right">
+        <a href="cart.html" class="text-blue-600 font-semibold hover:underline">Go to Cart →</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const restaurants = {
+      Restaurant1: {
+        name: "Platform 65 The train Restaurant, Dilsukhnagar",
+        image: "https://b.zmtcdn.com/data/pictures/4/19274764/60e36416d8d4331b22b5ba4ae65f1350.jpg?fit=around|750:500&crop=750:500;*,*",
+        rating: 4.5
+      },
+      Restaurant2: {
+        name: "Pista House, Gachibowli",
+        image: "https://cdn.venuelook.com/uploads/space_34730/1675250301_595x400.png",
+        rating: 4.6
+      },
+      Restaurant3: {
+        name: "Shah House biriyani, Musharambagh",
+        image: "https://images.picxy.com/cache/2018/7/19/de2454bf08f942a82b9ebeab5a099186.jpg",
+        rating: 4.4
+      },
+      Restaurant4: {
+        name: "Hotel Shadab, Charminar",
+        image: "https://live.staticflickr.com/4161/34353237715_bafd41b6c3_b.jpg",
+        rating: 4.7
+      },
+      Restaurant5: {
+        name: "Kodi Kura Chitti Gaare, Miyapur",
+        image: "https://media-cdn.tripadvisor.com/media/photo-s/12/da/65/60/the-outlet.jpg",
+        rating: 4.3
+      }
+    };
+
+    const mainCourses = [
+      {
+        name: "Butter Chicken",
+        type: "non-veg",
+        images: {
+          Restaurant1: "https://www.licious.in/blog/wp-content/uploads/2020/10/butter-chicken-.jpg",
+          Restaurant2: "https://images.immediate.co.uk/production/volatile/sites/30/2021/02/butter-chicken-ac2ff98.jpg?quality=90&resize=440,400",
+          Restaurant3: "https://foodess.com/wp-content/uploads/2022/10/Foodess-Best-Butter-Chicken-1-2.jpg",
+          Restaurant4: "https://gusscooks.com/wp-content/uploads/2020/08/butter-chicken-card-720x720.jpg",
+          Restaurant5: "https://norecipes.com/wp-content/uploads/2013/11/butter-chicken-recipe-002.jpg"
+        },
+        prices: {
+          Restaurant1: { price: 280, rating: 4.9 },
+          Restaurant2: { price: 300, rating: 4.7 },
+          Restaurant3: { price: 270, rating: 4.8 },
+          Restaurant4: { price: 290, rating: 4.6 },
+          Restaurant5: { price: 260, rating: 4.5 }
+        }
+      },
+      {
+        name: "Paneer Butter Masala",
+        type: "veg",
+        images: {
+          Restaurant1: "https://img.freepik.com/premium-photo/delicious-paneer-butter-masala-photography_928503-851.jpg",
+          Restaurant2: "https://www.cookwithmanali.com/wp-content/uploads/2019/05/Paneer-Butter-Masala.jpg",
+          Restaurant3: "https://myfoodstory.com/wp-content/uploads/2021/07/restaurant-style-paneer-butter-masala-2-500x500.jpg",
+          Restaurant4: "https://www.aline-made.com/wp-content/uploads/2024/12/Paneer-Butter-Masala-2-scaled.jpg",
+          Restaurant5: "https://aartimadan.com/wp-content/uploads/2023/11/Paneer-Butter-Masala-Restaurant-Style.jpg"
+        },
+        prices: {
+          Restaurant1: { price: 220, rating: 4.8 },
+          Restaurant2: { price: 210, rating: 4.6 },
+          Restaurant3: { price: 230, rating: 4.7 },
+          Restaurant4: { price: 240, rating: 4.5 },
+          Restaurant5: { price: 250, rating: 4.4 }
+        }
+      },
+      {
+        name: "Dal Makhani",
+        type: "veg",
+        images: {
+          Restaurant1: "https://www.sharmispassions.com/wp-content/uploads/2012/05/dal-makhani7.jpg",
+          Restaurant2: "https://www.cookwithmanali.com/wp-content/uploads/2019/04/Restaurant-Style-Dal-Makhani.jpg",
+          Restaurant3: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAM_sU4h_Iz_foXrcRwo2H0NBHIgFdCv_KbA&s",
+          Restaurant4: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrqlmuM6fhCcLstM0zaHv2AFs-cusaSe5lUw&s",
+          Restaurant5: "https://sinfullyspicy.com/wp-content/uploads/2015/03/1200-by-1200-images-1.jpg"
+        },
+        prices: {
+          Restaurant1: { price: 180, rating: 4.7 },
+          Restaurant2: { price: 170, rating: 4.5 },
+          Restaurant3: { price: 200, rating: 4.6 },
+          Restaurant4: { price: 190, rating: 4.4 },
+          Restaurant5: { price: 180, rating: 4.3 }
+        }
+      },
+      {
+        name: "Chicken Biryani",
+        type: "non-veg",
+        images: {
+          Restaurant1: "https://www.cubesnjuliennes.com/wp-content/uploads/2020/07/Chicken-Biryani-Recipe-500x500.jpg",
+          Restaurant2: "https://www.indianhealthyrecipes.com/wp-content/uploads/2019/02/hyderabadi-biryani-recipe-500x500.jpg",
+          Restaurant3: "https://ministryofcurry.com/wp-content/uploads/2024/06/chicken-biryani-5.jpg",
+          Restaurant4: "https://www.licious.in/blog/wp-content/uploads/2022/06/chicken-hyderabadi-biryani-01-750x750.jpg",
+          Restaurant5: "https://www.ruchifoodline.com/recipes//cdn/recipes/chicken-biryani.jpg"
+        },
+        prices: {
+          Restaurant1: { price: 250, rating: 4.9 },
+          Restaurant2: { price: 270, rating: 4.8 },
+          Restaurant3: { price: 260, rating: 4.7 },
+          Restaurant4: { price: 240, rating: 4.6 },
+          Restaurant5: { price: 280, rating: 4.5 }
+        }
+      },
+      {
+        name: "Palak Paneer",
+        type: "veg",
+        images: {
+          Restaurant1: "https://www.vegrecipesofindia.com/wp-content/uploads/2021/06/palak-paneer-3-500x375.jpg",
+          Restaurant2: "https://sarahsvegankitchen.com/wp-content/uploads/2025/01/Palak-Tofu-7.jpg",
+          Restaurant3: "https://www.indianveggiedelight.com/wp-content/uploads/2017/10/palak-paneer-recipe-featured.jpg",
+          Restaurant4: "https://s3.amazonaws.com/images.chefinyou.com/main/opos-palak-paneer-recipe/main-img4.JPG",
+          Restaurant5: "https://i0.wp.com/cookingfromheart.com/wp-content/uploads/2018/04/Palak-Paneer-5.jpg?resize=683%2C1024&ssl=1"
+        },
+        prices: {
+          Restaurant1: { price: 200, rating: 4.6 },
+          Restaurant2: { price: 210, rating: 4.4 },
+          Restaurant3: { price: 220, rating: 4.5 },
+          Restaurant4: { price: 230, rating: 4.3 },
+          Restaurant5: { price: 240, rating: 4.2 }
+        }
+      },
+      {
+        name: "Mutton Biriyani",
+        type: "non-veg",
+        images: {
+          Restaurant1: "https://vismaifood.com/storage/app/uploads/public/980/eb9/ed6/thumb__1200_0_0_0_auto.jpg",
+          Restaurant2: "https://happietrio.com/wp-content/uploads/2023/10/MuttonBiryani1.jpg",
+          Restaurant3: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCdNh-d-LSBOrJZ4VdngwGg6v8hysf8yhYBA&s",
+          Restaurant4: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxkIYXyQ8YvdloqFq9iZAAcL95GwCk30Kj3g&s",
+          Restaurant5: "https://www.licious.in/blog/wp-content/uploads/2022/06/mutton-hyderabadi-biryani-01.jpg"
+        },
+        prices: {
+          Restaurant1: { price: 270, rating: 4.7 },
+          Restaurant2: { price: 260, rating: 4.6 },
+          Restaurant3: { price: 250, rating: 4.8 },
+          Restaurant4: { price: 230, rating: 4.5 },
+          Restaurant5: { price: 240, rating: 4.4 }
+        }
+      }
+    ];
+
+    function renderRestaurants() {
+      const restaurantContainer = document.getElementById("restaurantCards");
+      const dropdown = document.getElementById("restaurantSelect");
+      
+      // Clear existing options except the first one
+      while (dropdown.options.length > 1) {
+        dropdown.remove(1);
+      }
+      
+      restaurantContainer.innerHTML = "";
+
+      for (let key in restaurants) {
+        // Add to dropdown
+        const option = document.createElement("option");
+        option.value = key;
+        option.text = restaurants[key].name;
+        dropdown.appendChild(option);
+
+        // Add card
+        const restaurant = restaurants[key];
+        const div = document.createElement("div");
+        div.className = "bg-white rounded-lg shadow-md cursor-pointer overflow-hidden hover:shadow-xl transition";
+        div.onclick = () => {
+          dropdown.value = key;
+          displayMainCourses(key);
+        };
+        div.innerHTML = `
+          <img src="${restaurant.image}" alt="${restaurant.name}" class="w-full h-40 object-cover" />
+          <div class="p-4">
+            <h3 class="text-lg font-semibold">${restaurant.name.split(",")[0]}</h3>
+            <p class="text-sm text-gray-600">${restaurant.name.split(",")[1]}</p>
+            <p class="text-yellow-500">⭐ ${restaurant.rating}</p>
+          </div>
+        `;
+        restaurantContainer.appendChild(div);
+      }
+    }
+
+    function displayMainCourses(restaurantKey) {
+      const mainCourseCards = document.getElementById("mainCourseCards");
+      mainCourseCards.innerHTML = "";
+
+      mainCourses.forEach(item => {
+        const priceRating = item.prices[restaurantKey] || { price: "N/A", rating: "N/A" };
+        const dishImage = item.images[restaurantKey] || item.images.Restaurant1; // Fallback to first image
+        
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-lg shadow-md overflow-hidden";
+
+        card.innerHTML = `
+          <img alt="${item.name}" class="w-full h-48 object-cover" src="${dishImage}" />
+          <div class="p-4">
+            <div class="flex justify-between items-start">
+              <h3 class="text-lg font-semibold">${item.name}</h3>
+              <span class="px-2 py-1 text-xs rounded-full ${item.type === 'veg' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                ${item.type.toUpperCase()}
+              </span>
+            </div>
+            <p>Price: ₹${priceRating.price}</p>
+            <p>Rating: ${priceRating.rating}</p>
+            <div class="flex justify-end mt-2">
+              <button class="b" onclick="addToCart('${item.name}', ${priceRating.price}, '${dishImage}')">Add to Cart</button>
+            </div>
+          </div>
+        `;
+        mainCourseCards.appendChild(card);
+      });
+    }
+
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price, image });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} has been added to your cart!`);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      renderRestaurants();
+      document.getElementById("restaurantSelect").addEventListener("change", function () {
+        displayMainCourses(this.value);
+      });
+    });
+  </script>
+</body>
+</html>

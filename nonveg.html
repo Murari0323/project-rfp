@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Non-Veg Starters</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    button.b {
+      background-color: #f3f4f6;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    button.b:hover {
+      background-color: #e5e7eb;
+    }
+
+    .nonveg-tag {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <section id="NonVegStarters">
+    <div class="container mx-auto px-4 py-8">
+      <h1 class="text-4xl font-bold mb-2">Non-Veg Starters</h1>
+      <p class="text-lg text-gray-600 mb-6">Savor our delicious range of meat and seafood appetizers</p>
+
+      <!-- Restaurants Display -->
+      <div class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4">Restaurants</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" id="restaurantCards"></div>
+      </div>
+
+      <!-- Dropdown -->
+      <div class="mb-6">
+        <label for="restaurantSelect" class="block text-sm font-medium text-gray-700 mb-1">Choose a restaurant:</label>
+        <select id="restaurantSelect" class="block w-60 p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+          <option value="">-- Select Restaurant --</option>
+        </select>
+      </div>
+
+      <!-- Starters Section -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="starterCards"></div>
+
+      <!-- Cart Link -->
+      <div class="mt-6 text-right">
+        <a href="cart.html" class="text-blue-600 font-semibold hover:underline">
+          Go to Cart →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const restaurants = {
+      Restaurant1: {
+        name: "Bawarchi Restaurant, Rtc X Roads",
+        image: "https://i0.wp.com/lachuman.wordpress.com/wp-content/uploads/2018/08/bawarchi-hyderabad.jpg?w=546&h=546&crop=1&ssl=1",
+        rating: 4.6
+      },
+      Restaurant2: {
+        name: "Jewels of Nizam, Saifabad",
+        image: "https://b.zmtcdn.com/data/pictures/7/91677/caa31a4f85972453bfb38f44d8a0b7f8.jpg",
+        rating: 4.8
+      },
+      Restaurant3: {
+        name: "Pista House, Gachibowli",
+        image: "https://fuddo.in//assets/images/data/pista_house_gachibowli.jpg",
+        rating: 4.5
+      },
+      Restaurant4: {
+        name: "Palamuru Grill, Madhapur",
+        image: "https://images.jdmagicbox.com/v2/comp/hyderabad/w6/040pxx40.xx40.150528115114.m9w6/catalogue/palamuru-grill-kondapur-hyderabad-home-delivery-restaurants-22us6lx.jpg",
+        rating: 4.7
+      },
+      Restaurant5: {
+        name: "Dine Hill, Mehdipatnam",
+        image: "https://media-cdn.tripadvisor.com/media/photo-s/0b/35/f9/f7/the-killer-look.jpg",
+        rating: 4.4
+      }
+    };
+
+    const restaurantData = {
+      Restaurant1: [
+        { 
+          name: "Chicken 65", 
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfE36sXgx0UurC8aGJP0ACTDrdR7akqoEXTQ&s", 
+          price: 220, 
+          rating: 4.8, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Tandoori Chicken", 
+          image: "https://maharajaroyaldining.com/wp-content/uploads/2024/03/Tandoori-Chicken-3.webp", 
+          price: 250, 
+          rating: 4.7, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Fish Fry", 
+          image: "https://palatesdesire.com/wp-content/uploads/2022/01/chettinad-fish-fry-recipe@palates-desire.jpg", 
+          price: 280, 
+          rating: 4.6, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Mutton Kebab", 
+          image: "https://www.ghirne.com/wp-content/uploads/2024/11/femina-shiraz15295114825b2a7e3a7ebbb.jpeg", 
+          price: 320, 
+          rating: 4.9, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Prawns Crispy", 
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9J8WPuYKaiqtlUTYeUcT8xKjR56-1Mz_4lg&s", 
+          price: 300, 
+          rating: 4.7, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Chicken Lollipop", 
+          image: "https://img-global.cpcdn.com/recipes/b6b55b1c608d1625/400x400cq70/photo.jpg", 
+          price: 240, 
+          rating: 4.8, 
+          type: "non-veg" 
+        }
+      ],
+      Restaurant2: [
+        { 
+          name: "Chicken 65", 
+          image: "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/03/chicken-65-restaurant-style.jpg", 
+          price: 230, 
+          rating: 4.7, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Tandoori Chicken", 
+          image: "https://i.ytimg.com/vi/XVxGnN_7Htc/maxresdefault.jpg", 
+          price: 260, 
+          rating: 4.8, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Fish Fry", 
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpDP18MnH0eEcHX6CoCWcRb87HY72kkBBhIw&s", 
+          price: 290, 
+          rating: 4.7, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Mutton Kebab", 
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRit6R4CxIM8iVWo6RT3sbMKABVQ0_27TG5w&s", 
+          price: 330, 
+          rating: 5.0, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Prawns Crispy", 
+          image: "https://cdn.shopify.com/s/files/1/0883/2581/6638/files/20241006022847-crispy-batter-fried-prawns-1.webp?v=1728181729&width=1600&height=900", 
+          price: 310, 
+          rating: 4.8, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Chicken Lollipop", 
+          image: "https://purendesi.in/wp-content/uploads/2024/05/Chicken-Lollipop-Recipe.jpg", 
+          price: 250, 
+          rating: 4.9, 
+          type: "non-veg" 
+        }
+      ],
+      Restaurant3: [
+        { 
+          name: "Chicken 65", 
+          image: "https://www.kannammacooks.com/wp-content/uploads/air-fryer-chicken-65-recipe-1-5.jpg", 
+          price: 210, 
+          rating: 4.6, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Tandoori Chicken", 
+          image: "https://www.cubesnjuliennes.com/wp-content/uploads/2022/12/Tandoori-Chicken-Recipe-500x500.jpg", 
+          price: 240, 
+          rating: 4.5, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Fish Fry", 
+          image: "https://tiffinandteaofficial.com/wp-content/uploads/2024/04/Untitled-1-1.jpg", 
+          price: 270, 
+          rating: 4.4, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Mutton Kebab", 
+          image: "https://ranveerbrar.com/wp-content/uploads/2022/05/Mutton-seekh-kebab.jpg", 
+          price: 310, 
+          rating: 4.7, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Prawns Crispy", 
+          image: "https://i.pinimg.com/736x/23/8c/85/238c85b8e5568c691c1fb4d7689eb893.jpg", 
+          price: 290, 
+          rating: 4.5, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Chicken Lollipop", 
+          image: "https://yourfoodfantasy.com/wp-content/webpc-passthru.php?src=https://yourfoodfantasy.com/wp-content/uploads/2022/05/Recipe-of-Chicken-Lollipop.jpg&nocache=1", 
+          price: 230, 
+          rating: 4.6, 
+          type: "non-veg" 
+        }
+      ],
+      Restaurant4: [
+        { 
+          name: "Chicken 65", 
+          image: "https://i.ytimg.com/vi/afaP90FH-MA/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAAcnerG5SplvZMH6b2FMzdikDweA", 
+          price: 225, 
+          rating: 4.7, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Tandoori Chicken", 
+          image: "https://static01.nyt.com/images/2024/05/16/multimedia/fs-tandoori-chicken-hmjq/fs-tandoori-chicken-hmjq-videoSixteenByNineJumbo1600.jpg", 
+          price: 255, 
+          rating: 4.6, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Fish Fry", 
+          image: "https://www.spiceindiaonline.com/wp-content/uploads/2017/04/Meen-Varuval-Tilapia-Fish-Fry-2.jpg", 
+          price: 285, 
+          rating: 4.5, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Mutton Kebab", 
+          image: "https://images.slurrp.com/prod/recipe_images/transcribe/appetizer/Mutton-seekh-kebaba-.webp?impolicy=slurrp-20210601&width=1200&height=675", 
+          price: 325, 
+          rating: 4.8, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Prawns Crispy", 
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsBqJJmFxqB7Gs2B-JzewKHSSS6QVbgEd_4Q&s", 
+          price: 305, 
+          rating: 4.6, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Chicken Lollipop", 
+          image: "https://www.indianhealthyrecipes.com/wp-content/uploads/2015/07/chicken-lollipop-500x500.jpg", 
+          price: 245, 
+          rating: 4.7, 
+          type: "non-veg" 
+        }
+      ],
+      Restaurant5: [
+        { 
+          name: "Chicken 65", 
+          image: "https://swatisani.net/kitchen/wp-content/uploads/2014/11/1200px-Chicken_65_Dish.jpg", 
+          price: 215, 
+          rating: 4.5, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Tandoori Chicken", 
+          image: "https://sinfullyspicy.com/wp-content/uploads/2014/07/1200-by-1200-images-2.jpg", 
+          price: 245, 
+          rating: 4.4, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Fish Fry", 
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu6ns-0A3tySsD-hgu9hEyJF7yedQ6DhTapA&s", 
+          price: 275, 
+          rating: 4.3, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Mutton Kebab", 
+          image: "https://static.toiimg.com/photo/58360750.cms", 
+          price: 315, 
+          rating: 4.6, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Prawns Crispy", 
+          image: "https://images.slurrp.com/prod/recipe_images/transcribe/appetizer/Crispy-breaded-prawns.webp?impolicy=slurrp-20210601&width=1200&height=900&q=75", 
+          price: 295, 
+          rating: 4.4, 
+          type: "non-veg" 
+        },
+        { 
+          name: "Chicken Lollipop", 
+          image: "https://lh3.googleusercontent.com/proxy/3M5fKmqCsyKjF6vxj75sFkYj29l2DoKJWbBFGph1eBeygd59_flsuVtof6fZVbiO_sB4a0Wz63Nrb0qKLt1q-8zg-t5LYWcBQA", 
+          price: 235, 
+          rating: 4.5, 
+          type: "non-veg" 
+        }
+      ]
+    };
+
+    function renderRestaurants() {
+      const restaurantContainer = document.getElementById("restaurantCards");
+      const dropdown = document.getElementById("restaurantSelect");
+      
+      // Clear existing options except the first one
+      while (dropdown.options.length > 1) {
+        dropdown.remove(1);
+      }
+      
+      // Clear restaurant cards
+      restaurantContainer.innerHTML = '';
+
+      for (let key in restaurants) {
+        // Add to dropdown
+        const option = document.createElement("option");
+        option.value = key;
+        option.text = restaurants[key].name;
+        dropdown.appendChild(option);
+
+        // Add card
+        const restaurant = restaurants[key];
+        const div = document.createElement("div");
+        div.className = "bg-white rounded-lg shadow-md cursor-pointer overflow-hidden hover:shadow-xl transition";
+        div.onclick = () => {
+          dropdown.value = key;
+          displayStarters(key);
+        };
+        div.innerHTML = `
+          <img src="${restaurant.image}" alt="${restaurant.name}" class="w-full h-40 object-cover" />
+          <div class="p-4">
+            <h3 class="text-lg font-semibold">${restaurant.name}</h3>
+            <p class="text-yellow-500">⭐ ${restaurant.rating}</p>
+          </div>
+        `;
+        restaurantContainer.appendChild(div);
+      }
+    }
+
+    function displayStarters(restaurantKey) {
+      const starterCards = document.getElementById("starterCards");
+      starterCards.innerHTML = "";
+
+      const starters = restaurantData[restaurantKey] || [];
+      starters.forEach(starter => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-lg shadow-md overflow-hidden";
+
+        card.innerHTML = `
+          <img alt="${starter.name}" class="w-full h-48 object-cover" src="${starter.image}" />
+          <div class="p-4">
+            <div class="flex justify-between items-start">
+              <h3 class="text-lg font-semibold">${starter.name}</h3>
+              <span class="px-2 py-1 text-xs rounded-full nonveg-tag">
+                NON-VEG
+              </span>
+            </div>
+            <p>Price: ₹${starter.price}</p>
+            <p>Rating: ${starter.rating}</p>
+            <div class="flex justify-end mt-2">
+              <button class="b" onclick="addToCart('${starter.name}', ${starter.price})">Add to Cart</button>
+            </div>
+          </div>
+        `;
+        starterCards.appendChild(card);
+      });
+    }
+
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} has been added to your cart!`);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      renderRestaurants();
+      document.getElementById("restaurantSelect").addEventListener("change", function () {
+        displayStarters(this.value);
+      });
+    });
+  </script>
+</body>
+</html>

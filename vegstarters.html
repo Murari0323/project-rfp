@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Veg Starters</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    button.b {
+      background-color: #f3f4f6;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    button.b:hover {
+      background-color: #e5e7eb;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <div class="container mx-auto px-4 py-8">
+    <h1 class="text-4xl font-bold mb-2">Veg Starters</h1>
+    <p class="text-lg text-gray-600 mb-6">Delicious vegetarian appetizers to kickstart your meal</p>
+
+    <!-- Restaurant Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6" id="restaurantCards"></div>
+
+    <!-- Dropdown for backup selection -->
+    <div class="mb-6">
+      <label for="restaurantSelect" class="block text-sm font-medium text-gray-700 mb-1">Choose a restaurant:</label>
+      <select id="restaurantSelect" class="block w-60 p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+        <option value="">-- Select Restaurant --</option>
+        <option value="Restaurant1">Bawarchi Restaurant, RTC X Roads</option>
+        <option value="Restaurant2">Jewels of Nizam, Saifabad</option>
+        <option value="Restaurant3">Pista House, Gachibowli</option>
+        <option value="Restaurant4">Palamuru Grill, Madhapur</option>
+        <option value="Restaurant5">Dine Hill, Mehdipatnam</option>
+      </select>
+    </div>
+
+    <!-- Starters will appear here -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="starterGrid"></div>
+
+    <!-- Cart Page Link -->
+    <div class="mt-6 text-right">
+      <a href="cart.html" class="text-blue-600 font-semibold hover:underline">
+        Go to Cart →
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const restaurants = {
+      Restaurant1: {
+        name: "Bawarchi Restaurant, RTC X Roads",
+        image: "https://i0.wp.com/lachuman.wordpress.com/wp-content/uploads/2018/08/bawarchi-hyderabad.jpg?w=546&h=546&crop=1&ssl=1",
+        rating: 4.7,
+        starters: [
+          { name: "Paneer Tikka", price: 180, rating: 4.7, image: "https://www.indianveggiedelight.com/wp-content/uploads/2021/08/air-fryer-paneer-tikka-featured.jpg" },
+          { name: "Aloo Tikki", price: 120, rating: 4.4, image: "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/07/aloo-tikki.jpg" },
+          { name: "Hara Bhara Kabab", price: 160, rating: 4.6, image: "https://www.vegrecipesofindia.com/wp-content/uploads/2013/01/hara-bhara-kabab-recipe-1.jpg" },
+          { name: "Corn Chaat", price: 130, rating: 4.2, image: "https://sharethespice.com/wp-content/uploads/2021/03/Corn-Chaat-with-Peanuts-Featured.jpg" },
+          { name: "Veg Manchurian", price: 170, rating: 4.5, image: "https://i.ytimg.com/vi/xkMbJCtaaqA/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDrMLgdijp9TJ92IUYugdtisp2tIw" },
+          { name: "Veg Spring Rolls", price: 150, rating: 4.3, image: "https://herbsandflour.com/wp-content/uploads/2023/10/Crispy-Vegetable-Spring-Rolls-Recipe.jpg" }
+        ]
+      },
+      Restaurant2: {
+        name: "Jewels of Nizam, Saifabad",
+        image: "https://b.zmtcdn.com/data/pictures/7/91677/caa31a4f85972453bfb38f44d8a0b7f8.jpg",
+        rating: 4.9,
+        starters: [
+          { name: "Paneer Tikka", price: 200, rating: 4.9, image: "https://spicecravings.com/wp-content/uploads/2020/10/Paneer-Tikka-Featured-1.jpg" },
+          { name: "Aloo Tikki", price: 130, rating: 4.6, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdwCnHUkPH7v1YrW_3CucQtxH1B4CzvyjAJA&s" },
+          { name: "Hara Bhara Kabab", price: 170, rating: 4.8, image: "https://www.whiskaffair.com/wp-content/uploads/2019/03/Hara-Bhara-Kabab-2-3.jpg" },
+          { name: "Corn Chaat", price: 140, rating: 4.7, image: "https://www.cookclickndevour.com/wp-content/uploads/2021/09/corn-chaat-recipe.jpg" },
+          { name: "Veg Manchurian", price: 190, rating: 4.6, image: "https://www.yummytummyaarthi.com/wp-content/uploads/2022/08/veg-manchurian-1.jpeg" },
+          { name: "Veg Spring Rolls", price: 160, rating: 4.6, image: "https://www.chefkunalkapur.com/wp-content/uploads/2021/05/Veg-spring-rolls-scaled.jpg?v=1620580103" }
+        ]
+      },
+      Restaurant3: {
+        name: "Pista House, Gachibowli",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4tFR7o6tTiSxukQmxY0kily3cy3vRm3XoGg&s",
+        rating: 4.6,
+        starters: [
+          { name: "Paneer Tikka", price: 170, rating: 4.5, image: "https://myfoodstory.com/wp-content/uploads/2017/02/Oven-Baked-Tandoori-Paneer-Tikka-2.jpg" },
+          { name: "Aloo Tikki", price: 110, rating: 4.3, image: "https://www.cubesnjuliennes.com/wp-content/uploads/2020/08/Crispy-Aloo-Tikki-Recipe.jpg" },
+          { name: "Hara Bhara Kabab", price: 150, rating: 4.4, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfHVo86pfZ98tQRR2cbDfCCeLFlDjecnw5Qg&s" },
+          { name: "Corn Chaat", price: 120, rating: 4.3, image: "https://www.indianhealthyrecipes.com/wp-content/uploads/2024/05/corn-chaat-recipe.jpg" },
+          { name: "Veg Manchurian", price: 160, rating: 4.4, image: "https://chefadora.b-cdn.net/Screenshot_2024_10_01_140619_572a1d5d13.jpg" },
+          { name: "Veg Spring Rolls", price: 140, rating: 4.2, image: "https://www.cubesnjuliennes.com/wp-content/uploads/2021/01/Spring-Roll-Recipe-500x500.jpg" }
+        ]
+      },
+      Restaurant4: {
+        name: "Palamuru Grill, Madhapur",
+        image: "https://images.jdmagicbox.com/v2/comp/hyderabad/w6/040pxx40.xx40.150528115114.m9w6/catalogue/palamuru-grill-kondapur-hyderabad-home-delivery-restaurants-22us6lx.jpg",
+        rating: 4.8,
+        starters: [
+          { name: "Paneer Tikka", price: 190, rating: 4.8, image: "https://carveyourcraving.com/wp-content/uploads/2021/10/paneer-tikka-skewers.jpg" },
+          { name: "Aloo Tikki", price: 125, rating: 4.5, image: "https://sinfullyspicy.com/wp-content/uploads/2023/03/1-1.jpg" },
+          { name: "Hara Bhara Kabab", price: 160, rating: 4.7, image: "https://cookingfromheart.com/wp-content/uploads/2017/06/Hara-Bhara-Kabab-2.jpg" },
+          { name: "Corn Chaat", price: 135, rating: 4.5, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEU7qmHRtU09SKdASM_o-A1rKH_dfrJ4RJwQ&s" },
+          { name: "Veg Manchurian", price: 175, rating: 4.6, image: "https://www.cookshideout.com/wp-content/uploads/2014/11/Veg-Manchurian-Low-Fat-FI.jpg" },
+          { name: "Veg Spring Rolls", price: 155, rating: 4.4, image: "https://d1mxd7n691o8sz.cloudfront.net/static/recipe/recipe/2023-12/Vegetable-Spring-Rolls-2-1-906001560ca545c8bc72baf473f230b4_thumbnail_170.jpeg" }
+        ]
+      },
+      Restaurant5: {
+        name: "Dine Hill, Mehdipatnam",
+        image: "https://media-cdn.tripadvisor.com/media/photo-s/0b/35/f9/f7/the-killer-look.jpg",
+        rating: 4.5,
+        starters: [
+          { name: "Paneer Tikka", price: 175, rating: 4.5, image: "https://sharethespice.com/wp-content/uploads/2024/02/Paneer-Tikka-Featured-500x500.jpg" },
+          { name: "Aloo Tikki", price: 115, rating: 4.2, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOQyafz0oXjUQD4VUh1TNb-4s828GZALVcdA&s" },
+          { name: "Hara Bhara Kabab", price: 155, rating: 4.5, image: "https://masalachilli.com/wp-content/uploads/2019/12/Hara-Bhara-Kabab-1.jpg" },
+          { name: "Corn Chaat", price: 125, rating: 4.4, image: "https://www.whiskaffair.com/wp-content/uploads/2021/06/Indian-Flavored-Corn-Chaat-2-3.jpg" },
+          { name: "Veg Manchurian", price: 165, rating: 4.3, image: "https://www.cookingwithsiddhi.com/wp-content/uploads/2020/11/veg-manchurian-dry-500x500.jpeg" },
+          { name: "Veg Spring Rolls", price: 145, rating: 4.3, image: "https://www.vegrecipesofindia.com/wp-content/uploads/2015/10/veg-spring-rolls-recipe.jpg" }
+        ]
+      }
+    };
+
+    const restaurantSelect = document.getElementById("restaurantSelect");
+    const starterGrid = document.getElementById("starterGrid");
+    const restaurantCards = document.getElementById("restaurantCards");
+
+    function loadStarters(restaurantId) {
+      starterGrid.innerHTML = "";
+      const starters = restaurants[restaurantId].starters;
+
+      starters.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-lg shadow-md overflow-hidden";
+
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.name}" class="w-full h-48 object-cover" />
+          <div class="p-4">
+            <h3 class="text-lg font-semibold">${item.name}</h3>
+            <p>Price: ₹${item.price}</p>
+            <p>Rating: ${item.rating}</p>
+            <div class="flex justify-end mt-2">
+              <button class="b" onclick="addToCart('${item.name}', ${item.price})">Add to Cart</button>
+            </div>
+          </div>
+        `;
+        starterGrid.appendChild(card);
+      });
+    }
+
+    function createRestaurantCards() {
+      for (const key in restaurants) {
+        const restaurant = restaurants[key];
+
+        const card = document.createElement("div");
+        card.className = "cursor-pointer bg-white shadow-md rounded-lg overflow-hidden transition-transform hover:scale-105";
+        card.onclick = () => {
+          restaurantSelect.value = key;
+          loadStarters(key);
+        };
+
+        card.innerHTML = `
+          <img src="${restaurant.image}" alt="${restaurant.name}" class="h-40 w-full object-cover" />
+          <div class="p-4">
+            <h2 class="text-xl font-semibold">${restaurant.name}</h2>
+            <p class="text-gray-600">Rating: ${restaurant.rating}</p>
+          </div>
+        `;
+        restaurantCards.appendChild(card);
+      }
+    }
+
+    restaurantSelect.addEventListener("change", function () {
+      if (this.value) loadStarters(this.value);
+      else starterGrid.innerHTML = "";
+    });
+
+    window.onload = () => {
+      createRestaurantCards();
+    };
+
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} has been added to your cart!`);
+    }
+  </script>
+</body>
+</html>
